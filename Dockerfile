@@ -9,7 +9,7 @@ ENV PYTHONUNBUFFERED=1
 WORKDIR /app
 
 RUN python -m venv /opt/venv
-RUN ./opt/venv/bin/activate
+RUN . /opt/venv/bin/activate
 
 # Copy and install dependencies first (better caching)
 COPY requirements.txt .
@@ -17,6 +17,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy your project code
 COPY . .
+
+RUN python manage.py collectstatic --noinput
 
 # Create a non-root user (security requirement)
 RUN addgroup --system appgroup && adduser --system --group appuser
@@ -35,4 +37,4 @@ EXPOSE 8000
 
 # Command to run your app
 ENTRYPOINT ["./entrypoint.sh"]
-CMD ["gunicorn", "--bind", "0.0.0.0:8000", "ticket_api.wsgi:application"]
+CMD ["uvicorn", "ticket_api.asgi:application", "--host", "0.0.0.0", "--port", "8000"]

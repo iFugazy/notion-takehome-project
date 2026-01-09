@@ -9,14 +9,19 @@ services:
       - postgres_data:/var/lib/postgresql/data
     networks:
       - private_network
-    # Notice: no "ports" here - database is hidden from outside world
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
   web:
     build: .
     ports:
       - "8000:8000"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     env_file:
       - .env
     networks:
