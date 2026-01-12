@@ -1,8 +1,8 @@
-from django.shortcuts import render
-from rest_framework import permissions,viewsets
+from rest_framework import permissions, viewsets
 
 from ticket_api.app.tickets.api import serializers
-# Create your views here.
+from ticket_api.app.tickets.permissions import IsTicketOwnerOrAdmin
+
 
 class TicketListViewSet(viewsets.ModelViewSet):
     """
@@ -10,4 +10,4 @@ class TicketListViewSet(viewsets.ModelViewSet):
     """
     queryset = serializers.models.Ticket.objects.all()
     serializer_class = serializers.TicketSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, IsTicketOwnerOrAdmin]

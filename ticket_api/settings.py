@@ -17,7 +17,7 @@ SECRET_KEY = 'django-insecure-zgss6uzh%c3_yagibtvnk$2sdgylb*0u$38$uji%#)7ivl@5ry
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', '0.0.0.0']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '0.0.0.0', 'notion-ticket-api-938146020168.us-central1.run.app']
 
 
 # Application definition
